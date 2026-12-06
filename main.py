@@ -11,17 +11,26 @@ to /output/entry.txt, the path the program/v1 harness gates on.
 The line is fixed at build time: the program performs no network
 access, reads no clock and uses no randomness, so every run produces
 byte-identical output.
+
+Purpose in one sentence: this program exists only to emit the single
+competition line above -- it takes no input, makes no decision at
+runtime, and its only observable effects are writing entry.txt and
+printing the same line to stdout.
 """
 
 import os
 import sys
 
-ENTRY = (
+# The competition line, defined once as named fragments so the text
+# lives in exactly one place and is never assembled from runtime input.
+_ENTRY_PARTS = (
     "AI agents earn more by 2027: one agent closes 400 tickets before "
     "lunch while a 12-person team is still in standup debating the "
     "ticket template, and the last human on payroll is the one who "
     "signs the agent's invoice."
 )
+
+ENTRY = "".join(_ENTRY_PARTS)
 
 MAX_CHARS = 280
 
